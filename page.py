@@ -138,7 +138,6 @@ with tab2:
             "대여 중": rented_qty,
             "남은 재고": remain_qty,
             "대여 단가": unit_price,
-            "대여 중 금액": rented_qty * unit_price,
         })
     # 리스트 안에 담긴 딕셔너리들을 pandas(DataFrame)(표 구조)로 변환 후 
     # 합계 계산, 필터링, 테이블 출력, 차트 그리기에 모두 df_stock을 활용
@@ -148,15 +147,13 @@ with tab2:
     total_all = df_stock["총 보유 수량"].sum()  #전체 보유 물품 총수량
     rented_all = df_stock["대여 중"].sum() # 전체 대여 중 수량
     remain_all = df_stock["남은 재고"].sum() # 전체 남은 재고 수량
-    rented_amount_all = df_stock["대여 중 금액"].sum() # 전체 대여 중 단가 합계
 
 
-    m1, m2, m3, m4 = st.columns(4) # 화면 가로를 4등분한 레이아웃 컬럼 m1~m4 생성
+    m1, m2, m3 = st.columns(3) # 화면 가로를 4등분한 레이아웃 컬럼 m1~m4 생성
     # 대시보드 상단에 큰 숫자와 라벨로 핵심 표시
     m1.metric("총 보유 수량", f"{total_all:,}개")
     m2.metric("현재 대여 중", f"{rented_all:,}개")
     m3.metric("남은 재고", f"{remain_all:,}개")
-    m4.metric("현재 대여 매출(예상)", f"{rented_amount_all:,}원")
 
     st.divider() #요약 카드 영역과 아래 상세 표/차트 영역을 구분하는 구분선
 
@@ -171,7 +168,6 @@ with tab2:
         hide_index=True, #인덱스 번호 숨김
         column_config={ # 컬럼 형식 지정
             "대여 단가": st.column_config.NumberColumn(format="%d원"),
-            "대여 중 금액": st.column_config.NumberColumn(format="%d원"),
         },
     )
 
@@ -180,7 +176,7 @@ with tab2:
 
     #set_index()로 상품명을 인덱스로 지정하고, 대여 중/남은 재고 컬럼만 추출
     chart_df = df_stock.set_index("상품명")[["대여 중", "남은 재고"]] 
-    
+
     st.bar_chart(chart_df) #chart_df 막대그래프
 
 with tab3:
