@@ -189,3 +189,38 @@ with tab2:
 
 with tab3:
     st.subheader("💬도우미 챗봇")
+
+    for msg in st.session_state.messages:
+        with st.chat_message(msg["role"]):
+            st.write(msg["content"])
+
+    prompt = st.chat_input("예: 자전거 남은 재고 알려줘")
+    if prompt:
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user"):
+            st.write(prompt)
+
+        if "재고" in prompt or "남은" in prompt:
+            if "자전거" in prompt:
+                bike_remain = stock_map.get("자전거", {}).get("remain", 0)
+                reply = f"현재 자전거 남은 재고는 **{bike_remain}개**입니다."
+            elif "돗자리" in prompt:
+                mat_remain = stock_map.get("돗자리", {}).get("remain", 0)
+                reply = f"현재 돗자리 남은 재고는 **{mat_remain}개**입니다."
+            elif "의자" in prompt:
+                chair_remain = stock_map.get("의자", {}).get("remain", 0)
+                reply = f"현재 의자 남은 재고는 **{chair_remain}개**입니다."
+            elif "테이블" in prompt:
+                table_remain = stock_map.get("테이블", {}).get("remain", 0)
+                reply = f"현재 테이블 남은 재고는 **{table_remain}개**입니다."
+            elif "텐트" in prompt:
+                tent_remain = stock_map.get("텐트", {}).get("remain", 0)
+                reply = f"현재 텐트 남은 재고는 **{tent_remain}개**입니다."
+            else:
+                reply = "죄송합니다. 해당 상품에 대한 재고 정보를 찾을 수 없습니다."
+        else:
+            reply = "죄송합니다. 재고 관련 질문이 아닌 것 같습니다. '재고' 또는 '남은' 키워드를 포함해 질문해 주세요."
+
+        st.session_state.messages.append({"role": "assistant", "content": reply})
+        with st.chat_message("assistant"):
+            st.write(reply)
