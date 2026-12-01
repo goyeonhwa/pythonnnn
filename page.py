@@ -144,16 +144,12 @@ with tab2:
     df_stock = pd.DataFrame(stock_rows)
 
     # df_stock["컬럼명"].sum()을 활용하여 모든 품목을 합산한 전체 수치 계산
-    total_all = df_stock["총 보유 수량"].sum()  #전체 보유 물품 총수량
     rented_all = df_stock["대여 중"].sum() # 전체 대여 중 수량
-    remain_all = df_stock["남은 재고"].sum() # 전체 남은 재고 수량
 
 
-    m1, m2, m3 = st.columns(3) # 화면 가로를 4등분한 레이아웃 컬럼 m1~m4 생성
+    m1= st.columns(1) # 화면 가로를 4등분한 레이아웃 컬럼 m1~m4 생성
     # 대시보드 상단에 큰 숫자와 라벨로 핵심 표시
-    m1.metric("총 보유 수량", f"{total_all:,}개")
     m2.metric("현재 대여 중", f"{rented_all:,}개")
-    m3.metric("남은 재고", f"{remain_all:,}개")
 
     st.divider() #요약 카드 영역과 아래 상세 표/차트 영역을 구분하는 구분선
 
