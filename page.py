@@ -21,7 +21,6 @@ with st.sidebar:
         st.warning("대여/반납 내역이 초기화되었습니다.")
 
     st.divider()
-    total_sales = sum(int(row["quantity"]) * int(row["price"]) for row in all_rows)
     st.metric("매출 현황", f"{total_sales:,}원")
 
 base_rows = []
@@ -37,6 +36,7 @@ else:
         base_rows = parse_sales(sample_path.read_bytes())
 
 all_rows = base_rows + st.session_state["box_orders"]
+total_sales = sum(int(row["quantity"]) * int(row["price"]) for row in all_rows)
 
 # 1. 초기 재고 설정 (실제 보유 수량과 대여 단가)
 if "inventory" not in st.session_state:
