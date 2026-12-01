@@ -219,7 +219,7 @@ with tab3:
             else:
                 reply = "죄송합니다. 해당 상품에 대한 재고 정보를 찾을 수 없습니다."
         else:
-            reply = "죄송합니다. 재고 관련 질문이 아닌 것 같습니다. '재고' 또는 '남은' 키워드를 포함해 질문해 주세요."
+            reply = "죄송합니다. 상품명을 포함하여 '남은' 또는 '재고' 키워드를 포함해 질문해 주세요."
 
         st.session_state.messages.append({"role": "assistant", "content": reply})
         with st.chat_message("assistant"):
