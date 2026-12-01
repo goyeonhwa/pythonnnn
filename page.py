@@ -70,9 +70,6 @@ for item in st.session_state["inventory"]:
 tab1, tab2, tab3= st.tabs(["📥대여", "📦재고 조회", "💬도우미 챗봇"])
 
 with tab1:
-    if "rental_flash_msg" in st.session_state and st.session_state["rental_flash_msg"]:
-        st.success(st.session_state["rental_flash_msg"])
-        st.session_state["rental_flash_msg"] = None
 
     st.subheader("📥대여")
 
@@ -105,7 +102,9 @@ with tab1:
                         "quantity": int(rental_qty),
                         "price":unit_price,
                     })
-
+                    if "rental_flash_msg" in st.session_state and st.session_state["rental_flash_msg"]:
+                            st.success(st.session_state["rental_flash_msg"])
+                            st.session_state["rental_flash_msg"] = None
                     st.session_state["rental_flash_msg"] = f"{cleaned_name} | '{selected_product}' | {int(rental_qty)}개 대여 등록 완료."
                     st.rerun()
         st.subheader("현재 대여 내역")
