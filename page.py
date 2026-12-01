@@ -103,7 +103,6 @@ with tab1:
 
                     st.session_state["rental_flash_msg"] = f"{cleaned_name} | '{selected_product}' | {int(rental_qty)}개 대여 등록 완료."
                     st.rerun()
-                    st.success(f"{cleaned_name} | '{selected_product}' | {int(rental_qty)}개 대여 등록 완료.")
         st.subheader("현재 대여 내역")
 
         current_rows = base_rows + st.session_state["box_orders"]
@@ -153,9 +152,9 @@ with tab2:
     # df_stock["컬럼명"].sum()을 활용하여 모든 품목을 합산한 전체 수치 계산
     rented_all = df_stock["대여 중"].sum() # 전체 대여 중 수량
 
-    m1, m2 = st.clumns(2)
+    m1, m2 = st.columns(2)
     m1.metric("현재 대여 중", f"{rented_all:,}개")
-    m2.metric("매출 현황", f"{rented_qty * unit_price:,}원")
+    m2.metric("매출 현황", f"{rented_all * unit_price:,}원")
 
     st.divider() #요약 카드 영역과 아래 상세 표/차트 영역을 구분하는 구분선
 
