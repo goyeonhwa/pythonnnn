@@ -19,7 +19,10 @@ with st.sidebar:
     if st.button ("대여/반납 내역 초기화"):
         st.session_state.box_orders = []
         st.warning("대여/반납 내역이 초기화되었습니다.")
-    st.metric("매출 현황", f"{rented_all * unit_price:,}원")
+
+    st.divider()
+    total_sales = sum(int(row["quantity"]) * int(row["price"]) for row in all_rows)
+    st.metric("매출 현황", f"{total_sales:,}원")
 
 base_rows = []
 if uploaded:
