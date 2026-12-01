@@ -218,10 +218,8 @@ with tab3:
                 reply = f"현재 텐트 남은 재고는 **{tent_remain}개**입니다."
             else:
                 reply = "죄송합니다. 해당 상품에 대한 재고 정보를 찾을 수 없습니다."
-        else:
-            reply = "죄송합니다. 상품명을 포함하여 '남은', '재고' 키워드를 포함해 질문해 주세요."
 
-        if "단가" in prompt or "가격" in prompt:
+        elif "단가" in prompt or "가격" in prompt:
             if "자전거" in prompt:
                 bike_price = stock_map.get("자전거", {}).get("price", 0)
                 reply += f" 현재 자전거 대여 단가는 **{bike_price:,}원**입니다."
@@ -240,7 +238,7 @@ with tab3:
             else:
                 reply = "죄송합니다. 해당 상품에 대한 단가 정보를 찾을 수 없습니다."
         else:
-            reply = "죄송합니다. 상품명을 포함하여 '단가', '가격' 키워드를 포함해 질문해 주세요."
+            reply = "죄송합니다. 상품명을 포함하여 '재고/남은' 또는 '단가/가격' 키워드를 포함해 질문해 주세요."
 
 
         st.session_state.messages.append({"role": "assistant", "content": reply})
