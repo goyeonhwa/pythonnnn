@@ -19,6 +19,7 @@ with st.sidebar:
     if st.button ("대여/반납 내역 초기화"):
         st.session_state.box_orders = []
         st.warning("대여/반납 내역이 초기화되었습니다.")
+    st.metric("매출 현황", f"{rented_all * unit_price:,}원")
 
 base_rows = []
 if uploaded:
@@ -152,9 +153,8 @@ with tab2:
     # df_stock["컬럼명"].sum()을 활용하여 모든 품목을 합산한 전체 수치 계산
     rented_all = df_stock["대여 중"].sum() # 전체 대여 중 수량
 
-    m1, m2 = st.columns(2)
-    m1.metric("현재 대여 중", f"{rented_all:,}개")
-    m2.metric("매출 현황", f"{rented_all * unit_price:,}원")
+    st.metric("현재 대여 중", f"{rented_all:,}개")
+
 
     st.divider() #요약 카드 영역과 아래 상세 표/차트 영역을 구분하는 구분선
 
