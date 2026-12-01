@@ -194,7 +194,7 @@ with tab3:
         with st.chat_message(msg["role"]):
             st.write(msg["content"])
 
-    prompt = st.chat_input("예: 자전거 남은 재고 알려줘")
+    prompt = st.chat_input("예: 자전거 남은 재고 알려줘, 돗자리 단가 알려줘")
     if prompt:
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
@@ -219,7 +219,29 @@ with tab3:
             else:
                 reply = "죄송합니다. 해당 상품에 대한 재고 정보를 찾을 수 없습니다."
         else:
-            reply = "죄송합니다. 상품명을 포함하여 '남은' 또는 '재고' 키워드를 포함해 질문해 주세요."
+            reply = "죄송합니다. 상품명을 포함하여 '남은', '재고' 키워드를 포함해 질문해 주세요."
+
+        if "단가" in prompt or "가격" in prompt:
+            if "자전거" in prompt:
+                bike_price = stock_map.get("자전거", {}).get("price", 0)
+                reply += f" 현재 자전거 대여 단가는 **{bike_price:,}원**입니다."
+            elif "돗자리" in prompt:
+                mat_price = stock_map.get("돗자리", {}).get("price", 0)
+                reply += f" 현재 돗자리 대여 단가는 **{mat_price:,}원**입니다."
+            elif "의자" in prompt:
+                chair_price = stock_map.get("의자", {}).get("price", 0)
+                reply += f" 현재 의자 대여 단가는 **{chair_price:,}원**입니다."
+            elif "테이블" in prompt:
+                table_price = stock_map.get("테이블", {}).get("price", 0)
+                reply += f" 현재 테이블 대여 단가는 **{table_price:,}원**입니다."
+            elif "텐트" in prompt:
+                tent_price = stock_map.get("텐트", {}).get("price", 0)
+                reply += f" 현재 텐트 대여 단가는 **{tent_price:,}원**입니다."
+            else:
+                reply = "죄송합니다. 해당 상품에 대한 단가 정보를 찾을 수 없습니다."
+        else:
+            reply = "죄송합니다. 상품명을 포함하여 '단가', '가격' 키워드를 포함해 질문해 주세요."
+
 
         st.session_state.messages.append({"role": "assistant", "content": reply})
         with st.chat_message("assistant"):
