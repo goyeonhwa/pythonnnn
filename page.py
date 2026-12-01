@@ -71,6 +71,7 @@ tab1, tab2, tab3= st.tabs(["📥대여", "📦재고 조회", "💬도우미 챗
 
 with tab1:
 
+
     st.subheader("📥대여")
 
     if not available_products:
@@ -102,9 +103,7 @@ with tab1:
                         "quantity": int(rental_qty),
                         "price":unit_price,
                     })
-                    if "rental_flash_msg" in st.session_state and st.session_state["rental_flash_msg"]:
-                            st.success(st.session_state["rental_flash_msg"])
-                            st.session_state["rental_flash_msg"] = None
+
                     st.session_state["rental_flash_msg"] = f"{cleaned_name} | '{selected_product}' | {int(rental_qty)}개 대여 등록 완료."
                     st.rerun()
         st.subheader("현재 대여 내역")
@@ -122,6 +121,9 @@ with tab1:
             st.dataframe(df_rentals, use_container_width=True, hide_index=True)
         else:
             st.info("등록된 대여 내역이 없습니다.")
+        if "rental_flash_msg" in st.session_state and st.session_state["rental_flash_msg"]:
+            st.success(st.session_state["rental_flash_msg"])
+            st.session_state["rental_flash_msg"] = None
 with tab2:
     st.subheader("📦재고 조회")
     stock_rows = [] # 재고 정보를 딕셔너리 형태로 쌓아둘 빈 리스트
